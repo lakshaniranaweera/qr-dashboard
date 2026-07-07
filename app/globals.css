@@ -24,3 +24,49 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ===== LED-wall dashboard tiles ===== */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5vw;
+  text-align: center;
+  padding: 0.3vw;
+  color: white;
+  font-weight: 700;
+  font-size: clamp(10px, 1.1vw, 40px);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 0.15vw 0.3vw rgba(255, 255, 255, 0.3),
+    inset 0 -0.3vw 0.5vw rgba(0, 0, 0, 0.35),
+    0 0.4vw 0.6vw rgba(0, 0, 0, 0.55);
+  transition: background 600ms ease;
+}
+
+.tile-name {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.tile-red {
+  background: linear-gradient(145deg, #f87171 0%, #dc2626 45%, #7f1d1d 100%);
+}
+
+.tile-green {
+  background: linear-gradient(145deg, #4ade80 0%, #16a34a 45%, #14532d 100%);
+  animation: flip-in 700ms ease;
+}
+
+@keyframes flip-in {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
